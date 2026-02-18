@@ -22,7 +22,11 @@ class Coupon
     private bool $status = true;
 
     #[ORM\ManyToOne(targetEntity: CouponType::class, inversedBy: 'coupon')]
+    #[ORM\JoinColumn(nullable: false)]
     private CouponType $couponType;
+
+    #[ORM\Column]
+    private ?float $discount = null;
 
     public function getId(): ?int
     {
@@ -63,5 +67,22 @@ class Coupon
         $this->couponType = $couponType;
 
         return $this;
+    }
+
+    public function getDiscount(): ?float
+    {
+        return $this->discount;
+    }
+
+    public function setDiscount(float $discount): static
+    {
+        $this->discount = $discount;
+
+        return $this;
+    }
+
+    public function isFixed(): bool
+    {
+        return $this->couponType->getName() === CouponType::FIXED;
     }
 }

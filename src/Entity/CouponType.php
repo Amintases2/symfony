@@ -9,6 +9,9 @@ use Doctrine\Common\Collections\Collection;
 #[ORM\Entity(repositoryClass: CouponTypeRepository::class)]
 class CouponType
 {
+    public const FIXED = 'fixed';
+    public const PERCENT = 'percent';
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
