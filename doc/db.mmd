@@ -1,0 +1,37 @@
+erDiagram
+    %% ==================== Relationships ====================
+    COUPON_TYPE ||--o{COUPON : "id:coupon_type"
+    PRODUCT ||--o{ORDER : "id:product_id"
+    COUNTRY_TAX_RATE ||--o{ORDER : "id:product_id"
+    COUPON o|--o| ORDER : "id:coupon_id"
+
+    %% ==================== Tables ====================
+    
+    PRODUCT {
+        int id PK
+        string name
+        real price 
+    }
+    COUPON {
+        int id
+        string code
+        bool status
+        int coupon_type 
+    }
+    COUPON_TYPE {
+        int id pk
+        string name 
+    }
+    COUNTRY_TAX_RATE {
+        string code pk
+        real rate
+    }
+    ORDER {
+        int id pk
+        int product_id
+        int coupon_id
+        int country_tax_rate_code
+        string tax_number
+        real final_price
+    }
+    
