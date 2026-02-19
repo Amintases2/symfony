@@ -1,0 +1,81 @@
+### Calculate Price without coupon
+### 10 * 1.19
+POST http://127.0.0.1:8337/calculate-price
+Accept: application/json
+Content-Type: application/json
+
+{
+  "product": 1,
+  "taxNumber": "DE123456789"
+}
+
+### Calculate Price with fixed coupon
+### (10 - 0.5) * 1.19
+POST http://127.0.0.1:8337/calculate-price
+Accept: application/json
+Content-Type: application/json
+
+{
+  "product": 1,
+  "taxNumber": "DE123456789",
+  "couponCode": "FIXED_5"
+}
+
+### Calculate Price with unknown coupon
+### 10 * 1.19
+POST http://127.0.0.1:8337/calculate-price
+Accept: application/json
+Content-Type: application/json
+
+{
+  "product": 1,
+  "taxNumber": "DE123456789",
+  "couponCode": "FIXED_52222"
+}
+
+### Calculate Price with unknown product
+POST http://127.0.0.1:8337/calculate-price
+Accept: application/json
+Content-Type: application/json
+
+{
+  "product": 13,
+  "taxNumber": "DE123456789",
+  "couponCode": "FIXED_5"
+}
+
+### Execute Purchase paypal
+POST http://127.0.0.1:8337/purchase
+Accept: application/json
+Content-Type: application/json
+
+{
+  "product": 1,
+  "taxNumber": "IT12345678900",
+  "couponCode": "FIXED_5",
+  "paymentProcessor": "paypal"
+}
+
+### Execute Purchase stripe (price < 100)
+POST http://127.0.0.1:8337/purchase
+Accept: application/json
+Content-Type: application/json
+
+{
+  "product": 1,
+  "taxNumber": "IT12345678900",
+  "couponCode": "FIXED_5",
+  "paymentProcessor": "stripe"
+}
+
+### Execute Purchase with unknow processor
+POST http://127.0.0.1:8337/purchase
+Accept: application/json
+Content-Type: application/json
+
+{
+  "product": 1,
+  "taxNumber": "IT12345678900",
+  "couponCode": "FIXED_5",
+  "paymentProcessor": "paypal123"
+}
