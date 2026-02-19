@@ -16,6 +16,17 @@ class CountryTaxRateRepository extends ServiceEntityRepository
         parent::__construct($registry, CountryTaxRate::class);
     }
 
+    public function findByTaxNumber(string $taxNumber): ?CountryTaxRate
+    {
+        $code = substr($taxNumber, 0, 2);
+        return $this->createQueryBuilder('c')
+            ->andWhere('c.code = :code')
+            ->setParameter('code', $code)
+            ->getQuery()
+            ->getOneOrNullResult()
+        ;
+    }
+
 //    /**
 //     * @return CountryTaxRate[] Returns an array of CountryTaxRate objects
 //     */
