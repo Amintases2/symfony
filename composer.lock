@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "23ca4c4fa95eef4de93c0de20d346c10",
+    "content-hash": "c72840d41231a5b0da5316d86785d408",
     "packages": [
         {
             "name": "composer/semver",
@@ -7488,6 +7488,37 @@
                 }
             ],
             "time": "2025-12-02T11:50:18+00:00"
+        },
+        {
+            "name": "systemeio/test-for-candidates",
+            "version": "v1.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/systemeio/test-for-candidates.git",
+                "reference": "947039daba39ff9ceebec78942438bfbc6cb53f1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/systemeio/test-for-candidates/zipball/947039daba39ff9ceebec78942438bfbc6cb53f1",
+                "reference": "947039daba39ff9ceebec78942438bfbc6cb53f1",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.1"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Systemeio\\TestForCandidates\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "description": "This package can be used as requirement for your test tasks.",
+            "support": {
+                "issues": "https://github.com/systemeio/test-for-candidates/issues",
+                "source": "https://github.com/systemeio/test-for-candidates/tree/v1.0.2"
+            },
+            "time": "2023-09-25T08:19:03+00:00"
         },
         {
             "name": "twig/extra-bundle",

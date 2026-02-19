@@ -4,5 +4,5 @@ namespace App\Utils\PaymentProcessor;
 
 interface Processor
 {
-    public function processPayment(): mixed;
+    public function processPayment(float $price): bool;
 }

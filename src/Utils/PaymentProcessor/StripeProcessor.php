@@ -2,11 +2,16 @@
 
 namespace App\Utils\PaymentProcessor;
 
+use Systemeio\TestForCandidates\PaymentProcessor\StripePaymentProcessor;
+
 class StripeProcessor implements Processor
 {
-    public function processPayment(): mixed
+    public function processPayment(float $price): bool
     {
-        return 1;
-        // return StripePaymentProcessor::processPayment();
+        $res = (new StripePaymentProcessor())->processPayment($price);
+        if (!$res) {
+            throw new \Exception('Payment failed');
+        }
+        return $res;
     }
 }

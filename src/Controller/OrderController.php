@@ -64,9 +64,15 @@ final class OrderController extends AbstractController
         $couponCode = $data['couponCode'] ?? null;
         $paymentProcessor = $data['paymentProcessor'];
 
-        $price = $this->priceCalculator->calculatePrice($productId, $taxNumber, $couponCode);
-        $response = $paymentFactory->create($paymentProcessor)->processPayment();
-
+        try {
+            $price = $this->priceCalculator->calculatePrice($productId, $taxNumber, $couponCode);
+            $response = $paymentFactory->create($paymentProcessor)->processPayment($price);
+        } catch (\Exception $e) {
+            return new JsonResponse(
+                ['status' => false, 'message' => $e->getMessage()],
+                JsonResponse::HTTP_INTERNAL_SERVER_ERROR
+            );
+        }
         return new JsonResponse(['status' => true]);
     }
 
